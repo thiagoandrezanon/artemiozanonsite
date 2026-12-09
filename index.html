@@ -2165,6 +2165,770 @@
         padding: 1.6rem 1.25rem;
       }
     }
+  
+    /* ================= CAPAS REAIS RECORTADAS (SOMENTE CAPA FRONTAL) ================= */
+    .mini-spine-cover {
+      overflow: hidden;
+      padding: 0 !important;
+      aspect-ratio: 2 / 3;
+    }
+
+    .mini-spine-cover .cover-fallback {
+      position: absolute;
+      inset: 0;
+      padding: 0.55rem 0.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 1;
+      transition: opacity 0.25s ease;
+    }
+
+    .mini-spine-cover.cover-loaded .cover-fallback,
+    .book-cover.cover-loaded .cover-fallback {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .cover-crop-img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 2;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      user-select: none;
+      -webkit-user-drag: none;
+      pointer-events: none;
+    }
+
+    .cover-loaded .cover-crop-img {
+      opacity: 1;
+    }
+
+    .cover-protect-glass {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      background: transparent;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    .book-cover {
+      overflow: hidden;
+      padding: 0 !important;
+    }
+
+    .book-cover .cover-fallback {
+      position: absolute;
+      inset: 0;
+      padding: 1.2rem 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 1;
+      transition: opacity 0.25s ease;
+    }
+
+    .book-cover.has-real-cover {
+      cursor: zoom-in;
+    }
+
+    /* ================= MODAL FOTO DA CAPA PROTEGIDA ================= */
+    .cover-photo-modal-box {
+      max-width: 500px;
+      text-align: center;
+      background: #171D26;
+      color: #FAF7F2;
+      border-color: rgba(212, 178, 106, 0.35);
+      padding: 1.5rem 1.5rem 1.35rem;
+    }
+
+    .cover-photo-modal-box .modal-close {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.2);
+      color: #FAF7F2;
+    }
+
+    .cover-photo-modal-box .modal-close:hover {
+      background: var(--wine);
+      border-color: var(--gold);
+    }
+
+    .cover-photo-stage {
+      position: relative;
+      width: min(330px, 76vw);
+      aspect-ratio: 2 / 3;
+      margin: 0.4rem auto 1.15rem;
+      border-radius: 10px;
+      overflow: hidden;
+      background: linear-gradient(155deg, #5E1D2A 0%, #1E2F42 100%);
+      border: 1px solid rgba(212, 178, 106, 0.45);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    .cover-photo-stage .cover-fallback {
+      position: absolute;
+      inset: 0;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+      z-index: 1;
+    }
+
+    .cover-photo-stage.cover-loaded .cover-fallback {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .cover-photo-meta h3 {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      color: #FAF7F2;
+      margin-bottom: 0.2rem;
+    }
+
+    .cover-photo-meta p {
+      font-size: 0.82rem;
+      color: rgba(250, 247, 242, 0.72);
+      margin-bottom: 0.95rem;
+    }
+
+    .cover-photo-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.6rem;
+    }
+
+    /* ================= MODO APRESENTAÇÃO (TIPO PPT) ================= */
+    .ppt-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 400;
+      background: #0D1117;
+      color: #FAF7F2;
+      display: none;
+      flex-direction: column;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .ppt-backdrop.open {
+      display: flex;
+    }
+
+    .ppt-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      padding: 0.65rem 1.15rem;
+      background: linear-gradient(90deg, #161E2B 0%, #26141C 100%);
+      border-bottom: 1px solid rgba(212, 178, 106, 0.35);
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+
+    .ppt-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      min-width: 0;
+    }
+
+    .ppt-monogram {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--wine);
+      border: 1.5px solid var(--gold);
+      color: #FAF7F2;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.86rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .ppt-title-wrap {
+      min-width: 0;
+    }
+
+    .ppt-title-wrap strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      color: #FAF7F2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 44vw;
+    }
+
+    .ppt-title-wrap span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--gold-light);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .ppt-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .ppt-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      padding: 0.44rem 0.82rem;
+      border-radius: 7px;
+      border: 1px solid rgba(250, 247, 242, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: #FAF7F2;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .ppt-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: var(--gold-light);
+    }
+
+    .ppt-btn.active {
+      background: var(--gold);
+      color: #1A1410;
+      border-color: var(--gold);
+    }
+
+    .ppt-btn-close {
+      background: rgba(160, 35, 55, 0.45);
+      border-color: rgba(255, 160, 175, 0.35);
+    }
+
+    .ppt-btn-close:hover {
+      background: #8B1E32;
+      border-color: #FAF7F2;
+    }
+
+    .ppt-stage-wrap {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.85rem 1.25rem;
+      overflow: hidden;
+      background: radial-gradient(circle at center, #1B2330 0%, #0B0F15 100%);
+    }
+
+    .ppt-slide-frame {
+      position: relative;
+      width: min(1160px, 100%);
+      height: 100%;
+      background: #141921;
+      border: 1px solid rgba(212, 178, 106, 0.3);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.6);
+    }
+
+    .ppt-slide-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #1B2028;
+      display: block;
+    }
+
+    /* Escudo no canto superior direito que oculta e bloqueia o botão de abrir no Google Drive */
+    .ppt-corner-shield {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 72px;
+      height: 66px;
+      background: #1E242D;
+      border-bottom-left-radius: 10px;
+      border-left: 1px solid rgba(212, 178, 106, 0.35);
+      border-bottom: 1px solid rgba(212, 178, 106, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 25;
+      pointer-events: auto;
+      cursor: default;
+    }
+
+    .ppt-corner-shield span {
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      letter-spacing: 0.08em;
+      opacity: 0.9;
+    }
+
+    .ppt-loading {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.85rem;
+      background: #141921;
+      z-index: 10;
+      color: rgba(250, 247, 242, 0.82);
+      font-size: 0.92rem;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .ppt-loading.hidden {
+      opacity: 0;
+    }
+
+    .ppt-spinner {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 3px solid rgba(212, 178, 106, 0.22);
+      border-top-color: var(--gold-light);
+      animation: pptSpin 0.85s linear infinite;
+    }
+
+    @keyframes pptSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Slide de Capa dentro do Modo Apresentação */
+    .ppt-cover-slide {
+      position: absolute;
+      inset: 0;
+      z-index: 30;
+      background: linear-gradient(135deg, #172332 0%, #26161F 60%, #3E1520 100%);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      overflow-y: auto;
+    }
+
+    .ppt-cover-slide.active {
+      display: flex;
+    }
+
+    .ppt-cover-slide-inner {
+      max-width: 820px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 2.2rem;
+      align-items: center;
+    }
+
+    .ppt-cover-slide-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(212, 178, 106, 0.5);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+      background: #1E2F42;
+    }
+
+    .ppt-cover-slide-info h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      color: #FAF7F2;
+      line-height: 1.2;
+      margin: 0.45rem 0 0.65rem;
+    }
+
+    .ppt-cover-slide-info p {
+      font-family: var(--font-serif);
+      color: rgba(250, 247, 242, 0.84);
+      font-size: 0.96rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .ppt-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.48rem 1.15rem;
+      background: #11161E;
+      border-top: 1px solid rgba(250, 247, 242, 0.1);
+      font-size: 0.76rem;
+      color: rgba(250, 247, 242, 0.68);
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+
+    .mural-notify-hint {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      margin-top: 0.55rem;
+      line-height: 1.45;
+    }
+
+    @media (max-width: 720px) {
+      .ppt-stage-wrap {
+        padding: 0.4rem;
+      }
+      .ppt-title-wrap strong {
+        max-width: 55vw;
+        font-size: 0.9rem;
+      }
+      .ppt-cover-slide-inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 1.25rem;
+      }
+      .ppt-cover-slide-frame {
+        max-width: 210px;
+        margin: 0 auto;
+      }
+    }
+
+    @media print {
+      .ppt-backdrop,
+      #coverPhotoModal {
+        display: none !important;
+      }
+    }
+
+  
+    /* ================= LIVRO DE PRESENÇA (REGISTRO HISTÓRICO) ================= */
+    .nav-presence-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: var(--wine-soft);
+      border: 1px solid rgba(94, 29, 42, 0.28);
+      padding: 0.34rem 0.72rem;
+      border-radius: 999px;
+      color: var(--wine);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: var(--font-sans);
+      white-space: nowrap;
+    }
+
+    .nav-presence-btn:hover {
+      background: var(--wine);
+      color: #FAF7F2;
+      border-color: var(--wine);
+    }
+
+    .floating-presence-btn {
+      position: fixed;
+      bottom: 1.35rem;
+      left: 1.35rem;
+      z-index: 150;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.72rem 1.15rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--gold);
+      background: linear-gradient(135deg, #5E1D2A 0%, #1E2F42 100%);
+      color: #FAF7F2;
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(24, 20, 16, 0.28);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .floating-presence-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px rgba(24, 20, 16, 0.38);
+    }
+
+    .floating-presence-count {
+      background: var(--gold);
+      color: #1A1410;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 0.12rem 0.52rem;
+      border-radius: 999px;
+      min-width: 24px;
+      text-align: center;
+    }
+
+    .presence-strip {
+      background: linear-gradient(135deg, #1E2F42 0%, #3A1923 100%);
+      color: #FAF7F2;
+      border-radius: var(--radius);
+      border: 1px solid rgba(212, 178, 106, 0.45);
+      padding: 1.45rem 1.65rem;
+      margin-bottom: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .presence-strip-text h3 {
+      font-family: var(--font-display);
+      font-size: 1.38rem;
+      color: #FAF7F2;
+      margin-bottom: 0.25rem;
+    }
+
+    .presence-strip-text p {
+      font-size: 0.9rem;
+      color: rgba(250, 247, 242, 0.82);
+      max-width: 56ch;
+    }
+
+    .presence-strip-stats {
+      display: flex;
+      align-items: center;
+      gap: 1.15rem;
+      flex-wrap: wrap;
+    }
+
+    .presence-kpi {
+      text-align: center;
+      padding: 0.45rem 0.95rem;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(212, 178, 106, 0.28);
+    }
+
+    .presence-kpi strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      color: var(--gold-light);
+      line-height: 1.1;
+    }
+
+    .presence-kpi span {
+      font-size: 0.72rem;
+      color: rgba(250, 247, 242, 0.78);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* Modal Livro de Presença */
+    .presence-modal-box {
+      max-width: 820px;
+      padding: 1.85rem;
+    }
+
+    .presence-modal-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.15fr;
+      gap: 1.6rem;
+      margin-top: 1.15rem;
+      align-items: start;
+    }
+
+    .presence-form-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .presence-form-panel h4 {
+      font-family: var(--font-display);
+      font-size: 1.18rem;
+      color: var(--navy);
+      margin-bottom: 0.25rem;
+    }
+
+    .presence-form-panel > p {
+      font-size: 0.83rem;
+      color: var(--ink-muted);
+      margin-bottom: 1rem;
+    }
+
+    .presence-city-row {
+      display: grid;
+      grid-template-columns: 1.55fr 0.85fr;
+      gap: 0.65rem;
+    }
+
+    .presence-field select {
+      width: 100%;
+      padding: 0.72rem 0.75rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .presence-field select:focus {
+      border-color: var(--wine);
+      box-shadow: 0 0 0 3px var(--wine-soft);
+      background: #FFFFFF;
+    }
+
+    .presence-signed-banner {
+      display: none;
+      background: rgba(30, 126, 70, 0.1);
+      border: 1px solid rgba(30, 126, 70, 0.35);
+      color: #165E34;
+      border-radius: var(--radius-sm);
+      padding: 0.7rem 0.9rem;
+      font-size: 0.83rem;
+      margin-bottom: 0.9rem;
+      font-weight: 600;
+    }
+
+    .presence-signed-banner.show {
+      display: block;
+    }
+
+    .presence-list-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .presence-list-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .presence-list-head h4 {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      color: var(--navy);
+    }
+
+    .presence-scroll {
+      max-height: 360px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      padding-right: 0.25rem;
+      scrollbar-width: thin;
+    }
+
+    .presence-row-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--gold);
+      border-radius: var(--radius-sm);
+      padding: 0.7rem 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .presence-row-name {
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      color: var(--navy);
+      font-weight: 700;
+      display: block;
+      line-height: 1.25;
+    }
+
+    .presence-row-city {
+      font-size: 0.8rem;
+      color: var(--wine);
+      font-weight: 600;
+    }
+
+    .presence-row-date {
+      font-size: 0.73rem;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .presence-cities-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.25rem;
+    }
+
+    .city-chip {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.16rem 0.55rem;
+      border-radius: 999px;
+      background: var(--navy-soft);
+      color: var(--navy);
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      display: inline-block;
+    }
+
+    .sync-dot.online {
+      background: #1E7E46;
+    }
+
+    @media (max-width: 820px) {
+      .presence-modal-grid {
+        grid-template-columns: 1fr;
+      }
+      .presence-city-row {
+        grid-template-columns: 1fr;
+      }
+      .floating-presence-btn {
+        bottom: 0.9rem;
+        left: 0.9rem;
+        padding: 0.62rem 0.95rem;
+        font-size: 0.8rem;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -2190,7 +2954,8 @@
         <li><a href="#leitura">Sala de Leitura</a></li>
         <li><a href="#galeria">Fotos</a></li>
         <li><a href="#videos">Vídeos</a></li>
-        <li><a href="#mural">Mural de Recados</a></li>
+        <li><a href="#mural">Mural</a></li>
+        <li><button type="button" class="nav-presence-btn" id="navPresenceBtn">✍️ Presença</button></li>
         <li><button type="button" class="nav-contact-btn" id="openContactModalBtn">Contatos</button></li>
       </ul>
     </div>
@@ -2211,7 +2976,8 @@
 
         <div class="hero-actions">
           <a href="#acervo-pdf" class="btn btn-gold" onclick="openCollapsibleSection('acervoSection')">📖 Explorar Acervo Digital</a>
-          <a href="#biblioteca" class="btn btn-outline-light" onclick="openCollapsibleSection('bibliotecaSection')">Explorar Biblioteca Completa</a>
+          <a href="#biblioteca" class="btn btn-outline-light" onclick="openCollapsibleSection('bibliotecaSection')">Biblioteca Completa</a>
+          <button type="button" class="btn btn-outline-light" onclick="openPresenceModal()">✍️ Livro de Presença</button>
         </div>
 
         <div class="hero-stats">
@@ -2317,9 +3083,9 @@
     <div class="container">
       <div class="collapsible-header-bar" onclick="toggleCollapsibleSection('acervoSection')" role="button" tabindex="0" aria-expanded="false" id="acervoHeaderBar">
         <div class="collapsible-header-text">
-          <span class="section-kicker">Leitura Direta em PDF</span>
+          <span class="section-kicker">Leitura em Modo Apresentação</span>
           <h2>Acervo Digital</h2>
-          <p>12 obras (13 volumes completos) com miolo e capa original em PDF disponíveis para leitura e consulta.</p>
+          <p>12 obras (13 volumes completos) com capa original em foto e leitura protegida em modo apresentação diretamente no site.</p>
         </div>
         <button type="button" class="collapse-toggle-btn" id="acervoToggleBtn">
           <span class="btn-label">Expandir Acervo (12)</span>
@@ -2329,9 +3095,7 @@
 
       <div class="collapsible-body" id="acervoSection">
         <div class="digital-grid" id="digitalShelfGrid"></div>
-        <div style="margin-top: 1.4rem; text-align: center;">
-          <a class="btn btn-outline" href="https://drive.google.com/drive/folders/1Yni6yxCIe_1X7cJOfODAsPJTR7E_FfRY" target="_blank" rel="noopener noreferrer">📂 Abrir pasta completa de Livros e Capas no Google Drive</a>
-        </div>
+
       </div>
     </div>
   </section>
@@ -2526,9 +3290,27 @@
   <section class="block alt" id="mural">
     <div class="container">
       <div class="section-head">
-        <span class="section-kicker">Livro de Visitas</span>
-        <h2>Mural de Recados</h2>
-        <p>Deixe uma mensagem, lembrança ou homenagem para Artêmio Zanon. Você pode se identificar ou publicar anonimamente.</p>
+        <span class="section-kicker">Livro de Visitas &amp; Presença</span>
+        <h2>Presença e Mural de Recados</h2>
+        <p>Registre sua passagem no Livro de Presença ou deixe uma mensagem, lembrança ou homenagem para Artêmio Zanon.</p>
+      </div>
+
+      <div class="presence-strip">
+        <div class="presence-strip-text">
+          <h3>✍️ Livro de Presença dos Visitantes</h3>
+          <p>Assine com seu nome completo e cidade para registrar historicamente sua visita ao acervo digital de Artêmio Zanon.</p>
+        </div>
+        <div class="presence-strip-stats">
+          <div class="presence-kpi">
+            <strong id="stripPresenceTotal">0</strong>
+            <span>Assinaturas</span>
+          </div>
+          <div class="presence-kpi">
+            <strong id="stripCitiesTotal">0</strong>
+            <span>Cidades</span>
+          </div>
+          <button type="button" class="btn btn-gold" onclick="openPresenceModal()">✍️ Assinar Presença</button>
+        </div>
       </div>
 
       <div class="mural-grid">
@@ -2559,15 +3341,18 @@
             </div>
 
             <div class="mural-form-actions">
-              <button type="submit" class="btn btn-wine">Publicar no Mural</button>
-              <button type="button" class="btn btn-outline" id="muralSendEmailBtn">Enviar também por E-mail</button>
+              <button type="submit" class="btn btn-wine" id="muralSubmitBtn">Publicar no Mural</button>
             </div>
+            <p class="mural-notify-hint" id="muralNotifyStatus">Todo recado publicado é exibido no mural e notificado automaticamente por e-mail à curadoria do acervo.</p>
           </form>
         </div>
 
         <div class="mural-list-wrap">
           <div class="mural-list-header">
-            <h3>Recados deixados</h3>
+            <div>
+              <h3>Recados deixados</h3>
+              <span class="sync-pill" id="muralSyncPill"><span class="sync-dot" id="muralSyncDot"></span> <span id="muralSyncText">Carregando histórico...</span></span>
+            </div>
             <span class="mural-count-badge" id="muralCountBadge">0 recados</span>
           </div>
           <div id="muralList" style="display: flex; flex-direction: column; gap: 0.9rem;"></div>
@@ -2588,10 +3373,14 @@
     <div class="modal-box">
       <button type="button" class="modal-close" id="closeWorkModal" aria-label="Fechar">×</button>
       <div class="modal-grid">
-        <div class="book-cover" id="modalCover">
-          <small id="modalCoverGenre"></small>
-          <strong id="modalCoverTitle"></strong>
-          <span>Artêmio Zanon · <em id="modalCoverYear"></em></span>
+        <div class="book-cover" id="modalCover" oncontextmenu="return false;">
+          <div class="cover-fallback">
+            <small id="modalCoverGenre"></small>
+            <strong id="modalCoverTitle"></strong>
+            <span>Artêmio Zanon · <em id="modalCoverYear"></em></span>
+          </div>
+          <img id="modalCoverImg" class="cover-crop-img" alt="Capa do livro" draggable="false" />
+          <div class="cover-protect-glass"></div>
         </div>
         <div class="modal-details">
           <span class="genre-tag" id="modalGenreTag"></span>
@@ -2608,7 +3397,7 @@
           <blockquote class="modal-critique" id="modalCritiqueBox" style="display: none;"></blockquote>
 
           <div class="modal-files-box" id="modalFilesBox" style="display: none;">
-            <span class="modal-files-title">Acervo Digital (PDF)</span>
+            <span class="modal-files-title">Acervo Digital · Modo Apresentação &amp; Capa</span>
             <div class="modal-files-actions" id="modalFilesActions"></div>
           </div>
 
@@ -2629,6 +3418,183 @@
       <div id="lightboxVisual"></div>
       <h3 id="lightboxTitle" style="font-family: var(--font-display); color: var(--navy); margin-bottom: 0.35rem;"></h3>
       <p id="lightboxDesc" style="color: var(--ink-muted); font-size: 0.92rem;"></p>
+    </div>
+  </div>
+
+  <!-- ================= MODAL FOTO DA CAPA (SOMENTE CAPA FRONTAL) ================= -->
+  <div class="modal-backdrop" id="coverPhotoModal" role="dialog" aria-modal="true" oncontextmenu="return false;">
+    <div class="modal-box cover-photo-modal-box">
+      <button type="button" class="modal-close" id="closeCoverPhotoModal" aria-label="Fechar">×</button>
+      <div class="cover-photo-stage" id="coverPhotoStage" oncontextmenu="return false;">
+        <div class="cover-fallback">
+          <small id="coverPhotoFallbackGenre" style="font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold-light);"></small>
+          <strong id="coverPhotoFallbackTitle" style="font-family:var(--font-display);font-size:1.15rem;line-height:1.25;"></strong>
+          <span style="font-size:0.8rem;color:rgba(250,247,242,0.82);border-top:1px solid rgba(212,178,106,0.4);padding-top:0.45rem;">Artêmio Zanon</span>
+        </div>
+        <img id="coverPhotoImg" class="cover-crop-img" alt="Capa frontal do livro" draggable="false" />
+        <div class="cover-protect-glass"></div>
+      </div>
+      <div class="cover-photo-meta">
+        <h3 id="coverPhotoTitle"></h3>
+        <p id="coverPhotoSubtitle"></p>
+      </div>
+      <div class="cover-photo-actions" id="coverPhotoActions"></div>
+    </div>
+  </div>
+
+  <!-- ================= MODO APRESENTAÇÃO (LEITURA PROTEGIDA TIPO PPT) ================= -->
+  <div class="ppt-backdrop" id="presentationModal" role="dialog" aria-modal="true" oncontextmenu="return false;">
+    <div class="ppt-topbar">
+      <div class="ppt-brand">
+        <div class="ppt-monogram">AZ</div>
+        <div class="ppt-title-wrap">
+          <strong id="pptBookTitle">Livro</strong>
+          <span id="pptBookSub">Artêmio Zanon · Modo Apresentação</span>
+        </div>
+      </div>
+
+      <div class="ppt-controls" id="pptVolumeSwitch"></div>
+
+      <div class="ppt-controls">
+        <button type="button" class="ppt-btn" id="pptToggleCoverBtn">🖼️ Ver Capa</button>
+        <button type="button" class="ppt-btn" id="pptFullscreenBtn">⛶ Tela Cheia</button>
+        <button type="button" class="ppt-btn ppt-btn-close" id="pptCloseBtn">✕ Sair</button>
+      </div>
+    </div>
+
+    <div class="ppt-stage-wrap">
+      <div class="ppt-slide-frame" id="pptSlideFrame">
+        <div class="ppt-loading" id="pptLoading">
+          <div class="ppt-spinner"></div>
+          <span>Carregando livro em modo apresentação...</span>
+        </div>
+
+        <iframe
+          id="pptIframe"
+          title="Leitura em Modo Apresentação"
+          sandbox="allow-scripts allow-same-origin"
+          referrerpolicy="no-referrer"
+        ></iframe>
+
+        <!-- Bloqueia e oculta visualmente o botão de abrir no Drive no canto superior direito -->
+        <div class="ppt-corner-shield" title="Visualização protegida · Acervo Artêmio Zanon" oncontextmenu="return false;">
+          <span>AZ</span>
+        </div>
+
+        <!-- Slide de Capa opcional dentro da apresentação -->
+        <div class="ppt-cover-slide" id="pptCoverSlide" oncontextmenu="return false;">
+          <div class="ppt-cover-slide-inner">
+            <div class="ppt-cover-slide-frame" id="pptCoverSlideFrame">
+              <img id="pptCoverSlideImg" class="cover-crop-img" alt="Capa frontal do livro" draggable="false" />
+              <div class="cover-protect-glass"></div>
+            </div>
+            <div class="ppt-cover-slide-info">
+              <span class="section-kicker" style="color: var(--gold-light);" id="pptCoverSlideMeta"></span>
+              <h2 id="pptCoverSlideTitle"></h2>
+              <p id="pptCoverSlideDesc"></p>
+              <button type="button" class="btn btn-gold" id="pptResumeReadingBtn">📖 Voltar ao Conteúdo do Livro</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ppt-footer">
+      <span>🔒 Modo Apresentação · Leitura protegida (acesso direto ao arquivo desabilitado)</span>
+      <span>Teclas: <strong>F</strong> Tela Cheia · <strong>ESC</strong> Sair da apresentação</span>
+    </div>
+  </div>
+
+  <!-- ================= BOTÃO FLUTUANTE LIVRO DE PRESENÇA ================= -->
+  <button type="button" class="floating-presence-btn" id="floatingPresenceBtn" onclick="openPresenceModal()" title="Assinar o Livro de Presença">
+    <span>✍️ Assinar Presença</span>
+    <span class="floating-presence-count" id="floatingPresenceCount">0</span>
+  </button>
+
+  <!-- ================= MODAL LIVRO DE PRESENÇA ================= -->
+  <div class="modal-backdrop" id="presenceModal" role="dialog" aria-modal="true">
+    <div class="modal-box presence-modal-box">
+      <button type="button" class="modal-close" id="closePresenceModal" aria-label="Fechar">×</button>
+      <span class="section-kicker">Registro Histórico Permanente</span>
+      <h3 style="font-family: var(--font-display); font-size: 1.65rem; color: var(--navy); margin-bottom: 0.25rem;">Livro de Presença · Artêmio Zanon</h3>
+      <p style="color: var(--ink-muted); font-size: 0.9rem;">Registre seu nome completo e cidade para deixar marcada a sua passagem pelo acervo literário.</p>
+
+      <div class="presence-modal-grid">
+        <div class="presence-form-panel">
+          <h4>Assinar minha entrada</h4>
+          <p>O registro fica salvo permanentemente no acervo histórico.</p>
+
+          <div class="presence-signed-banner" id="presenceSignedBanner">
+            ✓ Obrigado! Sua presença foi registrada no Livro Histórico.
+          </div>
+
+          <form id="presenceForm">
+            <div class="mural-field presence-field">
+              <label for="presenceName">Nome completo *</label>
+              <input type="text" id="presenceName" maxlength="100" required placeholder="Ex.: João Carlos da Silva" />
+            </div>
+
+            <div class="presence-city-row">
+              <div class="mural-field presence-field">
+                <label for="presenceCity">Cidade *</label>
+                <input type="text" id="presenceCity" maxlength="70" required placeholder="Ex.: Florianópolis" />
+              </div>
+
+              <div class="mural-field presence-field">
+                <label for="presenceState">UF / País *</label>
+                <select id="presenceState" required>
+                  <option value="">UF...</option>
+                  <option value="SC">SC</option>
+                  <option value="PR">PR</option>
+                  <option value="RS">RS</option>
+                  <option value="SP">SP</option>
+                  <option value="RJ">RJ</option>
+                  <option value="MG">MG</option>
+                  <option value="ES">ES</option>
+                  <option value="DF">DF</option>
+                  <option value="GO">GO</option>
+                  <option value="MT">MT</option>
+                  <option value="MS">MS</option>
+                  <option value="BA">BA</option>
+                  <option value="CE">CE</option>
+                  <option value="PE">PE</option>
+                  <option value="AL">AL</option>
+                  <option value="PB">PB</option>
+                  <option value="RN">RN</option>
+                  <option value="SE">SE</option>
+                  <option value="MA">MA</option>
+                  <option value="PI">PI</option>
+                  <option value="AM">AM</option>
+                  <option value="PA">PA</option>
+                  <option value="AC">AC</option>
+                  <option value="AP">AP</option>
+                  <option value="RO">RO</option>
+                  <option value="RR">RR</option>
+                  <option value="TO">TO</option>
+                  <option value="Exterior">Exterior</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-wine" id="presenceSubmitBtn" style="width: 100%; margin-top: 0.25rem;">
+              ✍️ Registrar Presença
+            </button>
+          </form>
+        </div>
+
+        <div class="presence-list-panel">
+          <div class="presence-list-head">
+            <h4>Visitantes registrados</h4>
+            <span class="mural-count-badge" id="presenceModalBadge">0 assinaturas</span>
+          </div>
+
+          <div class="presence-cities-cloud" id="presenceCitiesCloud"></div>
+
+          <div class="presence-scroll" id="presenceList">
+            <div class="mural-empty" style="padding: 1.4rem;">Carregando registros...</div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -2850,7 +3816,7 @@
                   "Saldo é saber-me mais que sal da terra,<br>figueira fértil junto ao teu caminho,<br>vinho palavra que alimento encerra.",
                   "O que de dúbio apuro no cadinho:<br>eu sei que a vida é permanente guerra;<br>poesia é luz que move meu moinho."
             ],
-            "source": "<strong>Fonte:</strong> Soneto-título do livro <em>Aprendiz de Solidão — Cem sonetos decassílabos heroicos e sáficos</em> (Editora Secco, Florianópolis, 2023, p. 69). Disponível em PDF na seção <em>Acervo Digital</em>."
+            "source": "<strong>Fonte:</strong> Soneto-título do livro <em>Aprendiz de Solidão — Cem sonetos decassílabos heroicos e sáficos</em> (Editora Secco, Florianópolis, 2023, p. 69). Disponível em modo apresentação na seção <em>Acervo Digital</em>."
       },
       {
             "id": "ausentes",
@@ -2862,7 +3828,7 @@
                   "A colheita não será difícil em meio ao júbilo<br>sem lembrar os amanhos<br>as podas os zelos...<br>no que se guarda eleita com as perdas e ganhos.",
                   "Diremos ao transeunte:<br>– Aqui é nossa messe e paz,<br>sejamos comensais, em tudo pacientes.<br>As raízes as mais profundas e nossos nomes imortais.<br>E não seremos, logo mais,<br>por nada e sem ais, declarados ausentes."
             ],
-            "source": "<strong>Fonte:</strong> Parte final (LVII) de <em>Os Declarados Ausentes — Poema lírico dramático</em> (escrito em 1977; Editora Secco, Florianópolis, 2022, p. 74). Disponível em PDF na seção <em>Acervo Digital</em>."
+            "source": "<strong>Fonte:</strong> Parte final (LVII) de <em>Os Declarados Ausentes — Poema lírico dramático</em> (escrito em 1977; Editora Secco, Florianópolis, 2022, p. 74). Disponível em modo apresentação na seção <em>Acervo Digital</em>."
       },
       {
             "id": "memoria",
@@ -2872,7 +3838,7 @@
                   "A memória das coisas<br>funde-se ao fumo<br>que também se esvai<br>se esvem se esvoa<br>se (e)coa<br>e de tudo ficam apenas<br>penas lembranças ranças<br>para o diário vário.",
                   "Até ontem, efêmero.<br>Agora, em poema,<br>(con)(in)fundo-me<br>na memória das coisas."
             ],
-            "source": "<strong>Fonte:</strong> Versos da edição de <em>Memória das Coisas (1981)</em> (Editora Secco, Florianópolis, 2025, ISBN 978-65-83593-00-9). Disponível em PDF na seção <em>Acervo Digital</em>."
+            "source": "<strong>Fonte:</strong> Versos da edição de <em>Memória das Coisas (1981)</em> (Editora Secco, Florianópolis, 2025, ISBN 978-65-83593-00-9). Disponível em modo apresentação na seção <em>Acervo Digital</em>."
       },
       {
             "id": "serpentes",
@@ -2888,159 +3854,212 @@
       }
 ];
 
+    // Acervo digital protegido (visualização em Modo Apresentação + Capas frontais recortadas em foto)
     const WORK_FILES = {
       "4": [
             {
-                  "label": "Ler Livro (PDF · 8ª ed.)",
-                  "path": "https://drive.google.com/file/d/1Fz2dIcdCdvWqRAod6CmKjHjg_0tlSvym/view",
+                  "label": "Ler Livro (8ª ed.)",
+                  "fileId": "1Fz2dIcdCdvWqRAod6CmKjHjg_0tlSvym",
                   "type": "book"
             },
             {
-                  "label": "Ver Capa (PDF)",
-                  "path": "https://drive.google.com/file/d/1tLBTrETYuEq400W8mmglYbEj5UmKd9ig/view",
-                  "type": "cover"
+                  "label": "Ver Capa",
+                  "fileId": "1tLBTrETYuEq400W8mmglYbEj5UmKd9ig",
+                  "type": "cover",
+                  "crop": {
+                        "halfSpine": 0.011,
+                        "bleedY": 0.032
+                  }
             }
       ],
       "27": [
             {
-                  "label": "Ler Livro (PDF)",
-                  "path": "https://drive.google.com/file/d/1d4oPyAm4YSqpmDYO217GGtNLkGE6S082/view",
+                  "label": "Ler Livro",
+                  "fileId": "1d4oPyAm4YSqpmDYO217GGtNLkGE6S082",
                   "type": "book"
             },
             {
-                  "label": "Ver Capa (PDF)",
-                  "path": "https://drive.google.com/file/d/1y5O31n8oZSYNAjbRPqE_triJ_49BVElV/view",
-                  "type": "cover"
+                  "label": "Ver Capa",
+                  "fileId": "1y5O31n8oZSYNAjbRPqE_triJ_49BVElV",
+                  "type": "cover",
+                  "crop": {
+                        "halfSpine": 0.013,
+                        "bleedY": 0.042
+                  }
             }
       ],
       "29": [
             {
-                  "label": "Ler Livro (PDF)",
-                  "path": "https://drive.google.com/file/d/1vuLiEYAdlmCKQlNcCcJfz6_yMfQCBocO/view",
+                  "label": "Ler Livro",
+                  "fileId": "1vuLiEYAdlmCKQlNcCcJfz6_yMfQCBocO",
                   "type": "book"
             },
             {
-                  "label": "Ver Capa (PDF)",
-                  "path": "https://drive.google.com/file/d/1ceOLir-QemhcFpTgQhI6f4CloIrcEHov/view",
-                  "type": "cover"
+                  "label": "Ver Capa",
+                  "fileId": "1ceOLir-QemhcFpTgQhI6f4CloIrcEHov",
+                  "type": "cover",
+                  "crop": {
+                        "halfSpine": 0.01,
+                        "bleedY": 0.032
+                  }
             }
       ],
       "30": [
             {
-                  "label": "Ler Livro (PDF)",
-                  "path": "https://drive.google.com/file/d/1FVs3HPKFQwvppyFl7Y_ylaPTGWNPCGeG/view",
+                  "label": "Ler Livro",
+                  "fileId": "1FVs3HPKFQwvppyFl7Y_ylaPTGWNPCGeG",
                   "type": "book"
             },
             {
-                  "label": "Ver Capa (PDF)",
-                  "path": "https://drive.google.com/file/d/1FjtOpzIiWu159QPZyD1UlOAPjOTX2mC_/view",
-                  "type": "cover"
+                  "label": "Ver Capa",
+                  "fileId": "1FjtOpzIiWu159QPZyD1UlOAPjOTX2mC_",
+                  "type": "cover",
+                  "crop": {
+                        "halfSpine": 0.011,
+                        "bleedY": 0.032
+                  }
             }
       ],
       "37": [
             {
-                  "label": "Ler Livro (PDF · 2ª ed.)",
-                  "path": "https://drive.google.com/file/d/1AvcZy2NH3AjFdSejqAoXglR6CCIItKyB/view",
+                  "label": "Ler Livro (2ª ed.)",
+                  "fileId": "1AvcZy2NH3AjFdSejqAoXglR6CCIItKyB",
                   "type": "book"
             },
             {
-                  "label": "Ver Capa (PDF)",
-                  "path": "https://drive.google.com/file/d/14i8gIV2800O3vJ9zntCir5yYpYG1SO6-/view",
-                  "type": "cover"
+                  "label": "Ver Capa",
+                  "fileId": "14i8gIV2800O3vJ9zntCir5yYpYG1SO6-",
+                  "type": "cover",
+                  "crop": {
+                        "halfSpine": 0.012,
+                        "bleedY": 0.032
+                  }
             }
       ],
       "50": [
             {
-                  "label": "Ler Volume I (PDF)",
-                  "path": "https://drive.google.com/file/d/1zCoQ91-s8VQmA4OTmwuv2i2xWHjZCUmS/view",
+                  "label": "Ler Volume I",
+                  "fileId": "1zCoQ91-s8VQmA4OTmwuv2i2xWHjZCUmS",
                   "type": "book"
             },
             {
-                  "label": "Capa Volume I (PDF)",
-                  "path": "https://drive.google.com/file/d/1KuynitYaR8cWHJQbE-Fq7mWz-aAKdD2U/view",
-                  "type": "cover"
+                  "label": "Capa Volume I",
+                  "fileId": "1KuynitYaR8cWHJQbE-Fq7mWz-aAKdD2U",
+                  "type": "cover",
+                  "crop": {
+                        "halfSpine": 0.025,
+                        "bleedY": 0.032
+                  }
             },
             {
-                  "label": "Ler Volume II (PDF)",
-                  "path": "https://drive.google.com/file/d/1F_3Jh5xbA0ZZ4RvOeXWtHmHeiB0FP9c8/view",
+                  "label": "Ler Volume II",
+                  "fileId": "1F_3Jh5xbA0ZZ4RvOeXWtHmHeiB0FP9c8",
                   "type": "book"
             },
             {
-                  "label": "Capa Volume II (PDF)",
-                  "path": "https://drive.google.com/file/d/1PUoz5WLpRn7KshkmGXmDLkaPVO5DX3QF/view",
-                  "type": "cover"
+                  "label": "Capa Volume II",
+                  "fileId": "1PUoz5WLpRn7KshkmGXmDLkaPVO5DX3QF",
+                  "type": "cover",
+                  "crop": {
+                        "halfSpine": 0.022,
+                        "bleedY": 0.032
+                  }
             }
       ],
       "52": [
             {
-                  "label": "Ler Livro (PDF)",
-                  "path": "https://drive.google.com/file/d/1SGbYjF33KYznAqlc-m2MXCBNkF0rQaTw/view",
+                  "label": "Ler Livro",
+                  "fileId": "1SGbYjF33KYznAqlc-m2MXCBNkF0rQaTw",
                   "type": "book"
             },
             {
-                  "label": "Ver Capa (PDF)",
-                  "path": "https://drive.google.com/file/d/12st9Vrr_-hPQ4aRCv2PyBcGiVl-a2yzc/view",
-                  "type": "cover"
+                  "label": "Ver Capa",
+                  "fileId": "12st9Vrr_-hPQ4aRCv2PyBcGiVl-a2yzc",
+                  "type": "cover",
+                  "crop": {
+                        "halfSpine": 0.014,
+                        "bleedY": 0.032
+                  }
             }
       ],
       "53": [
             {
-                  "label": "Ler Livro (PDF)",
-                  "path": "https://drive.google.com/file/d/1SafrU0F0CT0w0Nsk-71O7hYkqJwh7zDa/view",
+                  "label": "Ler Livro",
+                  "fileId": "1SafrU0F0CT0w0Nsk-71O7hYkqJwh7zDa",
                   "type": "book"
             },
             {
-                  "label": "Ver Capa (PDF)",
-                  "path": "https://drive.google.com/file/d/1RtkRK8ca_ZQufmbxkjsjdDGpCEdntWWX/view",
-                  "type": "cover"
+                  "label": "Ver Capa",
+                  "fileId": "1RtkRK8ca_ZQufmbxkjsjdDGpCEdntWWX",
+                  "type": "cover",
+                  "crop": {
+                        "halfSpine": 0.013,
+                        "bleedY": 0.032
+                  }
             }
       ],
       "70": [
             {
-                  "label": "Ler Livro (PDF)",
-                  "path": "https://drive.google.com/file/d/1RsxlC8-ZgEN1_fVQXxnv724DQHtxIDws/view",
+                  "label": "Ler Livro",
+                  "fileId": "1RsxlC8-ZgEN1_fVQXxnv724DQHtxIDws",
                   "type": "book"
             },
             {
-                  "label": "Ver Capa (PDF)",
-                  "path": "https://drive.google.com/file/d/1Ywpv4chBE0mpKtkBgfYVfVqedQu_OHDr/view",
-                  "type": "cover"
+                  "label": "Ver Capa",
+                  "fileId": "1Ywpv4chBE0mpKtkBgfYVfVqedQu_OHDr",
+                  "type": "cover",
+                  "crop": {
+                        "halfSpine": 0.009,
+                        "bleedY": 0.032
+                  }
             }
       ],
       "71": [
             {
-                  "label": "Ler Livro (PDF)",
-                  "path": "https://drive.google.com/file/d/1dB0uOFsf6f-CwXB5wFAvOQlrbdTqryon/view",
+                  "label": "Ler Livro",
+                  "fileId": "1dB0uOFsf6f-CwXB5wFAvOQlrbdTqryon",
                   "type": "book"
             },
             {
-                  "label": "Ver Capa (PDF)",
-                  "path": "https://drive.google.com/file/d/1mi9gGzypv1DoM0rrwQhreU0pKLum2xJ6/view",
-                  "type": "cover"
+                  "label": "Ver Capa",
+                  "fileId": "1mi9gGzypv1DoM0rrwQhreU0pKLum2xJ6",
+                  "type": "cover",
+                  "crop": {
+                        "halfSpine": 0.01,
+                        "bleedY": 0.032
+                  }
             }
       ],
       "72": [
             {
-                  "label": "Ler Livro (PDF)",
-                  "path": "https://drive.google.com/file/d/1k5ue9GQrhGWxnQ1N5Oy18KyKLjCvBVj8/view",
+                  "label": "Ler Livro",
+                  "fileId": "1k5ue9GQrhGWxnQ1N5Oy18KyKLjCvBVj8",
                   "type": "book"
             },
             {
-                  "label": "Ver Capa (PDF)",
-                  "path": "https://drive.google.com/file/d/1ghLzgJ-hejzFvOwrFvEvBLL-skKgOoN6/view",
-                  "type": "cover"
+                  "label": "Ver Capa",
+                  "fileId": "1ghLzgJ-hejzFvOwrFvEvBLL-skKgOoN6",
+                  "type": "cover",
+                  "customSrc": "data:image/jpeg;base64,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",
+                  "crop": {
+                        "isCropped": true
+                  }
             }
       ],
       "73": [
             {
-                  "label": "Ler Livro (PDF)",
-                  "path": "https://drive.google.com/file/d/1YLHF-FH5BCajN9FmO1w4Maebg0kiUqoB/view",
+                  "label": "Ler Livro",
+                  "fileId": "1YLHF-FH5BCajN9FmO1w4Maebg0kiUqoB",
                   "type": "book"
             },
             {
-                  "label": "Ver Capa (PDF)",
-                  "path": "https://drive.google.com/file/d/1tqYV7o2cQL67Vr4RxjOqQO76-ljqtYtX/view",
-                  "type": "cover"
+                  "label": "Ver Capa",
+                  "fileId": "1tqYV7o2cQL67Vr4RxjOqQO76-ljqtYtX",
+                  "type": "cover",
+                  "crop": {
+                        "halfSpine": 0.017,
+                        "bleedY": 0.032
+                  }
             }
       ]
 };
@@ -3154,8 +4173,10 @@
       setupLibraryListeners();
       setupModals();
       setupContactModal();
+      setupPresentationAndCoverModals();
       setupCollapsibles();
       setupMural();
+      setupPresence();
     });
 
     function showToast(msg) {
@@ -3175,6 +4196,93 @@
       });
     }
 
+    /* =========================================================================
+       CAPAS FRONTAIS RECORTADAS (REMOVE CONTRACAPA, LOMBADA, ORELHAS E MARCAS)
+       ========================================================================= */
+    function getCoverSources(coverItem) {
+      if (!coverItem) return [];
+      const sources = [];
+      if (coverItem.customSrc) sources.push(coverItem.customSrc);
+      if (coverItem.fileId) {
+        sources.push(`https://drive.google.com/thumbnail?id=${coverItem.fileId}&sz=w1600`);
+        sources.push(`https://lh3.googleusercontent.com/d/${coverItem.fileId}=w1600`);
+      }
+      return sources;
+    }
+
+    function getPrimaryCoverItem(bookId, coverIndex = 0) {
+      const files = WORK_FILES[String(bookId)] || [];
+      const covers = files.filter(f => f.type === "cover");
+      return covers[coverIndex] || covers[0] || null;
+    }
+
+    function applySmartCoverCrop(imgEl, containerEl, cropCfg = {}) {
+      const nw = imgEl.naturalWidth || 0;
+      const nh = imgEl.naturalHeight || 0;
+      if (!nw || !nh) return;
+
+      const ratio = nw / nh;
+      // Se já for uma imagem recortada de capa frontal (retrato), exibe 100% preenchido
+      if (cropCfg.isCropped || ratio < 1.05) {
+        imgEl.style.width = "100%";
+        imgEl.style.height = "100%";
+        imgEl.style.left = "0%";
+        imgEl.style.top = "0%";
+        imgEl.style.maxWidth = "100%";
+        imgEl.style.objectFit = "cover";
+        imgEl.style.objectPosition = "center";
+        containerEl.classList.add("cover-loaded");
+        return;
+      }
+
+      // Para capas abertas de gráfica (Orelha + Contracapa + Lombada + Capa Frontal + Orelha
+      // ou Contracapa + Lombada + Capa Frontal):
+      // A lombada fica sempre centralizada em 50% da largura total; a capa frontal inicia logo após a lombada.
+      const bleedY = typeof cropCfg.bleedY === "number" ? cropCfg.bleedY : 0.032;
+      const halfSpine = typeof cropCfg.halfSpine === "number" ? cropCfg.halfSpine : 0.012;
+      const containerAspect = 2 / 3; // proporção padrão da capa frontal (14x21cm / 16x23cm)
+
+      const usableH = Math.max(0.7, 1 - 2 * bleedY);
+      const targetHeightPct = 100 / usableH;
+      const imgWidthPct = targetHeightPct * (ratio / containerAspect);
+
+      const leftFrac = 0.50 + halfSpine;
+      const maxLeftOffset = Math.max(0, imgWidthPct - 100);
+      const leftOffsetPct = Math.min(leftFrac * imgWidthPct, maxLeftOffset);
+      const topOffsetPct = bleedY * targetHeightPct;
+
+      imgEl.style.objectFit = "fill";
+      imgEl.style.maxWidth = "none";
+      imgEl.style.height = targetHeightPct.toFixed(3) + "%";
+      imgEl.style.width = imgWidthPct.toFixed(3) + "%";
+      imgEl.style.top = (-topOffsetPct).toFixed(3) + "%";
+      imgEl.style.left = (-leftOffsetPct).toFixed(3) + "%";
+      containerEl.classList.add("cover-loaded");
+    }
+
+    function loadCroppedCoverInto(imgEl, containerEl, coverItem) {
+      if (!imgEl || !containerEl) return;
+      containerEl.classList.remove("cover-loaded");
+      const sources = getCoverSources(coverItem);
+      if (!sources.length) {
+        imgEl.removeAttribute("src");
+        return;
+      }
+      let idx = 0;
+      const cropCfg = coverItem.crop || {};
+
+      imgEl.onload = () => applySmartCoverCrop(imgEl, containerEl, cropCfg);
+      imgEl.onerror = () => {
+        idx += 1;
+        if (idx < sources.length) {
+          imgEl.src = sources[idx];
+        } else {
+          containerEl.classList.remove("cover-loaded");
+        }
+      };
+      imgEl.src = sources[0];
+    }
+
     function renderDigitalShelf() {
       const grid = document.getElementById("digitalShelfGrid");
       if (!grid) return;
@@ -3186,24 +4294,34 @@
         .sort((a, b) => b.year - a.year || a.title.localeCompare(b.title, "pt-BR"));
 
       grid.innerHTML = books.map(book => {
-        const files = WORK_FILES[book.id] || [];
+        const files = WORK_FILES[String(book.id)] || [];
         const details = WORK_DETAILS[String(book.id)] || {};
         const accent = GENRE_COLORS[book.genre] || "#5E1D2A";
         const metaParts = [book.year, details.pages, details.isbn && details.isbn.startsWith("978") ? "ISBN " + details.isbn : null].filter(Boolean);
 
+        let bookBtnIdx = 0;
+        let coverBtnIdx = 0;
         const buttonsHtml = files.map(f => {
-          const cls = f.type === "book" ? "btn btn-wine" : "btn btn-outline";
-          const icon = f.type === "book" ? "📖" : "🖼️";
-          return `<a class="${cls}" href="${encodeURI(f.path)}" target="_blank" rel="noopener noreferrer">${icon} ${f.label}</a>`;
-        }).join("") + `<button type="button" class="btn btn-outline" onclick="openWorkModal(${book.id})">Sumário & Ficha</button>`;
+          if (f.type === "book") {
+            const currentIdx = bookBtnIdx++;
+            return `<button type="button" class="btn btn-wine" onclick="openBookPresentation(${book.id}, ${currentIdx})">📖 ${f.label}</button>`;
+          } else {
+            const currentIdx = coverBtnIdx++;
+            return `<button type="button" class="btn btn-outline" onclick="openCoverPhoto(${book.id}, ${currentIdx})">🖼️ ${f.label}</button>`;
+          }
+        }).join("") + `<button type="button" class="btn btn-outline" onclick="openWorkModal(${book.id})">Sumário &amp; Ficha</button>`;
 
         return `
           <article class="digital-book-card">
             <div class="digital-book-top">
-              <div class="mini-spine-cover" style="background: linear-gradient(155deg, ${accent} 0%, #1E2F42 100%);" onclick="openWorkModal(${book.id})" title="Ver ficha completa">
-                <small>${book.genre}</small>
-                <strong>${book.title}</strong>
-                <span>${book.year}</span>
+              <div class="mini-spine-cover" id="mini-cover-${book.id}" style="background: linear-gradient(155deg, ${accent} 0%, #1E2F42 100%);" onclick="openCoverPhoto(${book.id}, 0)" oncontextmenu="return false;" title="Clique para ampliar a capa">
+                <div class="cover-fallback">
+                  <small>${book.genre}</small>
+                  <strong>${book.title}</strong>
+                  <span>${book.year}</span>
+                </div>
+                <img id="mini-cover-img-${book.id}" class="cover-crop-img" alt="Capa do livro ${book.title}" loading="lazy" draggable="false" />
+                <div class="cover-protect-glass"></div>
               </div>
               <div class="digital-book-info">
                 <span class="genre-tag" data-genre="${book.genre}">${book.genre}</span>
@@ -3219,6 +4337,227 @@
           </article>
         `;
       }).join("");
+
+      // Carrega e recorta automaticamente apenas a capa frontal em cada miniatura
+      books.forEach(book => {
+        const primaryCover = getPrimaryCoverItem(book.id, 0);
+        const stage = document.getElementById(`mini-cover-${book.id}`);
+        const img = document.getElementById(`mini-cover-img-${book.id}`);
+        if (primaryCover && stage && img) {
+          loadCroppedCoverInto(img, stage, primaryCover);
+        }
+      });
+    }
+
+    /* =========================================================================
+       VISUALIZADOR DE CAPA EM FORMA DE FOTO (PROTEGIDO CONTRA DOWNLOAD)
+       ========================================================================= */
+    window.openCoverPhoto = function(bookId, coverIndex = 0) {
+      const book = WORKS.find(w => w.id === bookId);
+      if (!book) return;
+      const files = WORK_FILES[String(bookId)] || [];
+      const covers = files.filter(f => f.type === "cover");
+      const books = files.filter(f => f.type === "book");
+      const coverItem = covers[coverIndex] || covers[0];
+      if (!coverItem) return;
+
+      const stage = document.getElementById("coverPhotoStage");
+      const img = document.getElementById("coverPhotoImg");
+      const accent = GENRE_COLORS[book.genre] || "#5E1D2A";
+      stage.style.background = `linear-gradient(155deg, ${accent} 0%, #1E2F42 100%)`;
+
+      document.getElementById("coverPhotoFallbackGenre").textContent = book.genre;
+      document.getElementById("coverPhotoFallbackTitle").textContent = book.title;
+      document.getElementById("coverPhotoTitle").textContent =
+        covers.length > 1 ? `${book.title} — ${coverItem.label}` : book.title;
+      document.getElementById("coverPhotoSubtitle").textContent =
+        `Artêmio Zanon · ${book.year} · Capa frontal original`;
+
+      const actionsEl = document.getElementById("coverPhotoActions");
+      const matchingBookIdx = Math.min(coverIndex, Math.max(0, books.length - 1));
+      const bookBtnLabel = books[matchingBookIdx] ? books[matchingBookIdx].label : "Ler Livro";
+      let actionsHtml = "";
+      if (books.length) {
+        actionsHtml += `<button type="button" class="btn btn-gold" onclick="closeCoverPhotoModal(); openBookPresentation(${book.id}, ${matchingBookIdx})">📖 ${bookBtnLabel} (Apresentação)</button>`;
+      }
+      if (covers.length > 1) {
+        covers.forEach((c, idx) => {
+          if (idx !== coverIndex) {
+            actionsHtml += `<button type="button" class="btn btn-outline-light" onclick="openCoverPhoto(${book.id}, ${idx})">🖼️ ${c.label}</button>`;
+          }
+        });
+      }
+      actionsEl.innerHTML = actionsHtml;
+
+      loadCroppedCoverInto(img, stage, coverItem);
+      document.getElementById("coverPhotoModal").classList.add("open");
+    };
+
+    window.closeCoverPhotoModal = function() {
+      document.getElementById("coverPhotoModal").classList.remove("open");
+    };
+
+    /* =========================================================================
+       MODO APRESENTAÇÃO (TIPO PPT) — LEITURA SEM ACESSO DIRETO AO GOOGLE DRIVE
+       ========================================================================= */
+    let currentPresentation = { bookId: null, volumeIdx: 0, coverVisible: false };
+
+    window.openBookPresentation = function(bookId, volumeIdx = 0) {
+      const book = WORKS.find(w => w.id === bookId);
+      if (!book) return;
+      const files = WORK_FILES[String(bookId)] || [];
+      const bookFiles = files.filter(f => f.type === "book");
+      const coverFiles = files.filter(f => f.type === "cover");
+      const chosen = bookFiles[volumeIdx] || bookFiles[0];
+      if (!chosen || !chosen.fileId) return;
+
+      currentPresentation = { bookId, volumeIdx, coverVisible: false };
+
+      // Fecha modais secundários caso estejam abertos
+      document.getElementById("workModal").classList.remove("open");
+      document.getElementById("coverPhotoModal").classList.remove("open");
+
+      document.getElementById("pptBookTitle").textContent =
+        bookFiles.length > 1 ? `${book.title} (${chosen.label.replace("Ler ", "")})` : book.title;
+      document.getElementById("pptBookSub").textContent =
+        `Artêmio Zanon · ${book.year} · Modo Apresentação (Somente Leitura)`;
+
+      // Seletor de volumes (ex.: Volume I / Volume II)
+      const volSwitch = document.getElementById("pptVolumeSwitch");
+      if (bookFiles.length > 1) {
+        volSwitch.innerHTML = bookFiles.map((bf, idx) => `
+          <button type="button" class="ppt-btn ${idx === volumeIdx ? 'active' : ''}" onclick="openBookPresentation(${book.id}, ${idx})">
+            ${bf.label.replace("Ler ", "")}
+          </button>
+        `).join("");
+      } else {
+        volSwitch.innerHTML = "";
+      }
+
+      // Configura slide de capa dentro da apresentação
+      const details = WORK_DETAILS[String(book.id)] || {};
+      const matchingCover = coverFiles[volumeIdx] || coverFiles[0];
+      const coverSlide = document.getElementById("pptCoverSlide");
+      const coverToggleBtn = document.getElementById("pptToggleCoverBtn");
+      coverSlide.classList.remove("active");
+      coverToggleBtn.classList.remove("active");
+      coverToggleBtn.textContent = "🖼️ Ver Capa";
+
+      if (matchingCover) {
+        coverToggleBtn.style.display = "inline-flex";
+        document.getElementById("pptCoverSlideMeta").textContent = `${book.genre} · ${book.year}${details.pages ? " · " + details.pages : ""}`;
+        document.getElementById("pptCoverSlideTitle").textContent = book.title;
+        document.getElementById("pptCoverSlideDesc").textContent = details.highlights || book.notes;
+        loadCroppedCoverInto(
+          document.getElementById("pptCoverSlideImg"),
+          document.getElementById("pptCoverSlideFrame"),
+          matchingCover
+        );
+      } else {
+        coverToggleBtn.style.display = "none";
+      }
+
+      // Carrega o livro em iframe protegido (/preview?rm=minimal) sem expor link de download
+      const loading = document.getElementById("pptLoading");
+      const iframe = document.getElementById("pptIframe");
+      loading.classList.remove("hidden");
+      iframe.onload = () => loading.classList.add("hidden");
+      iframe.src = `https://drive.google.com/file/d/${chosen.fileId}/preview?rm=minimal`;
+
+      const modal = document.getElementById("presentationModal");
+      modal.classList.add("open");
+      document.body.style.overflow = "hidden";
+      const fpBtn = document.getElementById("floatingPresenceBtn"); if (fpBtn) fpBtn.style.display = "none";
+    };
+
+    window.closeBookPresentation = function() {
+      const modal = document.getElementById("presentationModal");
+      const iframe = document.getElementById("pptIframe");
+      const coverSlide = document.getElementById("pptCoverSlide");
+      if (document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
+      }
+      modal.classList.remove("open");
+      coverSlide.classList.remove("active");
+      iframe.src = "about:blank";
+      document.body.style.overflow = "";
+      const fpBtn = document.getElementById("floatingPresenceBtn"); if (fpBtn) fpBtn.style.display = "";
+      currentPresentation.bookId = null;
+    };
+
+    function setupPresentationAndCoverModals() {
+      const coverModal = document.getElementById("coverPhotoModal");
+      const closeCoverBtn = document.getElementById("closeCoverPhotoModal");
+      if (closeCoverBtn) closeCoverBtn.addEventListener("click", closeCoverPhotoModal);
+      if (coverModal) {
+        coverModal.addEventListener("click", e => {
+          if (e.target === coverModal) closeCoverPhotoModal();
+        });
+      }
+
+      const pptModal = document.getElementById("presentationModal");
+      const pptCloseBtn = document.getElementById("pptCloseBtn");
+      const pptFullscreenBtn = document.getElementById("pptFullscreenBtn");
+      const pptToggleCoverBtn = document.getElementById("pptToggleCoverBtn");
+      const pptResumeReadingBtn = document.getElementById("pptResumeReadingBtn");
+      const pptCoverSlide = document.getElementById("pptCoverSlide");
+
+      if (pptCloseBtn) pptCloseBtn.addEventListener("click", closeBookPresentation);
+
+      function setPptCoverVisible(visible) {
+        currentPresentation.coverVisible = visible;
+        pptCoverSlide.classList.toggle("active", visible);
+        pptToggleCoverBtn.classList.toggle("active", visible);
+        pptToggleCoverBtn.textContent = visible ? "📖 Voltar ao Livro" : "🖼️ Ver Capa";
+      }
+
+      if (pptToggleCoverBtn) {
+        pptToggleCoverBtn.addEventListener("click", () => {
+          setPptCoverVisible(!currentPresentation.coverVisible);
+        });
+      }
+      if (pptResumeReadingBtn) {
+        pptResumeReadingBtn.addEventListener("click", () => setPptCoverVisible(false));
+      }
+
+      if (pptFullscreenBtn) {
+        pptFullscreenBtn.addEventListener("click", () => {
+          if (!document.fullscreenElement) {
+            (pptModal.requestFullscreen || pptModal.webkitRequestFullscreen || (() => {})).call(pptModal);
+          } else {
+            (document.exitFullscreen || document.webkitExitFullscreen || (() => {})).call(document);
+          }
+        });
+      }
+
+      document.addEventListener("fullscreenchange", () => {
+        if (pptFullscreenBtn) {
+          pptFullscreenBtn.textContent = document.fullscreenElement ? "🗗 Sair Tela Cheia" : "⛶ Tela Cheia";
+        }
+      });
+
+      // Atalhos e proteção enquanto o Modo Apresentação ou Foto da Capa estiver aberto
+      document.addEventListener("keydown", e => {
+        const isPptOpen = pptModal && pptModal.classList.contains("open");
+        const isCoverOpen = coverModal && coverModal.classList.contains("open");
+
+        if (e.key === "Escape") {
+          if (isPptOpen) closeBookPresentation();
+          if (isCoverOpen) closeCoverPhotoModal();
+          return;
+        }
+        if (isPptOpen) {
+          if ((e.ctrlKey || e.metaKey) && ["s", "p", "u"].includes(e.key.toLowerCase())) {
+            e.preventDefault();
+            showToast("Modo apresentação: download e impressão estão desativados.");
+            return;
+          }
+          if (e.key.toLowerCase() === "f" && !e.ctrlKey && !e.metaKey && !e.altKey) {
+            e.preventDefault();
+            pptFullscreenBtn.click();
+          }
+        }
+      });
     }
 
     function setupContactModal() {
@@ -3353,7 +4692,7 @@
 
       container.innerHTML = pillsHtml + `
         <button type="button" class="pdf-filter-btn ${state.onlyPdf ? 'active' : ''}" id="togglePdfFilter">
-          <span>📖 Com PDF e Capa (${pdfCount})</span>
+          <span>📖 Acervo Digital (${pdfCount})</span>
         </button>
       `;
 
@@ -3424,7 +4763,7 @@
               <div class="work-meta">
                 <span class="genre-tag" data-genre="${work.genre}">${work.genre}</span>
                 <div style="display:flex; align-items:center; gap:0.45rem;">
-                  ${hasFiles ? '<span class="pdf-badge">📖 PDF</span>' : ''}
+                  ${hasFiles ? '<span class="pdf-badge">📖 Digital</span>' : ''}
                   <span class="work-year">${work.year}</span>
                 </div>
               </div>
@@ -3446,7 +4785,7 @@
           return `
           <tr onclick="openWorkModal(${work.id})">
             <td><strong style="color: var(--wine); font-family: var(--font-display);">${work.year}</strong></td>
-            <td><strong style="color: var(--navy);">${work.title}</strong> ${hasFiles ? '<span class="pdf-badge" style="margin-left:0.4rem;">📖 PDF</span>' : ''}</td>
+            <td><strong style="color: var(--navy);">${work.title}</strong> ${hasFiles ? '<span class="pdf-badge" style="margin-left:0.4rem;">📖 Digital</span>' : ''}</td>
             <td><span class="genre-tag" data-genre="${work.genre}">${work.genre}</span></td>
             <td style="color: var(--ink-muted); font-size: 0.85rem;">${work.publisher}</td>
           </tr>
@@ -3531,12 +4870,26 @@
       if (!work) return;
 
       const cover = document.getElementById("modalCover");
+      const coverImg = document.getElementById("modalCoverImg");
       const accent = GENRE_COLORS[work.genre] || "#5E1D2A";
       cover.style.background = `linear-gradient(155deg, ${accent} 0%, #1E2F42 100%)`;
 
       document.getElementById("modalCoverGenre").textContent = work.genre;
       document.getElementById("modalCoverTitle").textContent = work.title;
       document.getElementById("modalCoverYear").textContent = work.year;
+
+      const primaryCover = getPrimaryCoverItem(work.id, 0);
+      if (primaryCover) {
+        cover.classList.add("has-real-cover");
+        cover.title = "Clique para ampliar a capa frontal";
+        cover.onclick = () => openCoverPhoto(work.id, 0);
+        loadCroppedCoverInto(coverImg, cover, primaryCover);
+      } else {
+        cover.classList.remove("cover-loaded", "has-real-cover");
+        cover.removeAttribute("title");
+        cover.onclick = null;
+        coverImg.removeAttribute("src");
+      }
 
       const tag = document.getElementById("modalGenreTag");
       tag.textContent = work.genre;
@@ -3574,13 +4927,19 @@
 
       const filesBox = document.getElementById("modalFilesBox");
       const filesActions = document.getElementById("modalFilesActions");
-      const files = WORK_FILES[work.id];
+      const files = WORK_FILES[String(work.id)];
       if (files && files.length) {
         filesBox.style.display = "block";
+        let bIdx = 0;
+        let cIdx = 0;
         filesActions.innerHTML = files.map(f => {
-          const cls = f.type === "book" ? "btn btn-wine" : "btn btn-outline";
-          const icon = f.type === "book" ? "📖" : "🖼️";
-          return `<a class="${cls}" href="${encodeURI(f.path)}" target="_blank" rel="noopener noreferrer">${icon} ${f.label}</a>`;
+          if (f.type === "book") {
+            const idx = bIdx++;
+            return `<button type="button" class="btn btn-wine" onclick="openBookPresentation(${work.id}, ${idx})">📖 ${f.label} (Apresentação)</button>`;
+          } else {
+            const idx = cIdx++;
+            return `<button type="button" class="btn btn-outline" onclick="openCoverPhoto(${work.id}, ${idx})">🖼️ ${f.label}</button>`;
+          }
         }).join("");
       } else {
         filesBox.style.display = "none";
@@ -3835,12 +5194,27 @@
     }
 
     /* =========================================================================
-       MURAL DE RECADOS (COM IDENTIFICAÇÃO OPCIONAL E PROTEÇÃO XSS)
+       INTEGRAÇÃO GOOGLE SHEETS (APPS SCRIPT) — LIVRO DE PRESENÇA & MURAL
+       Mantém todo o histórico centralizado e independente das atualizações do site.
        ========================================================================= */
-    const MURAL_STORAGE_KEY = "artemio_zanon_mural_recados_v1";
+    // >>> COLE AQUI A URL DO SEU WEB APP DO GOOGLE APPS SCRIPT (termina com /exec) <<<
+    const SHEETS_API_URL = "https://script.google.com/macros/s/AKfycbwgc_8UIy5iOoSmEMMw12no1BPdmYjs0gus_XSQqwfUgRpKRxEe3TEBUGOozFXGnn4b6A/exec";
+
+    const MURAL_STORAGE_KEY = "artemio_zanon_mural_recados_v2";
+    const PRESENCE_STORAGE_KEY = "artemio_zanon_livro_presenca_v1";
+    const PRESENCE_SIGNED_FLAG = "artemio_zanon_presenca_assinada_v1";
+    const MURAL_FALLBACK_EMAIL_ENDPOINT = "https://formsubmit.co/ajax/thiagoandrezanon@gmail.com";
+
+    const remoteStore = {
+      configured: Boolean(SHEETS_API_URL && SHEETS_API_URL.startsWith("https://script.google.com/")),
+      connected: false,
+      loading: false,
+      mural: [],
+      presenca: []
+    };
 
     function escapeHtml(str) {
-      return String(str)
+      return String(str || "")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
@@ -3848,9 +5222,21 @@
         .replace(/'/g, "&#39;");
     }
 
-    function loadMuralMessages() {
+    function formatNowBr() {
+      const now = new Date();
+      return now.toLocaleDateString("pt-BR", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric"
+      }) + " · " + now.toLocaleTimeString("pt-BR", {
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    }
+
+    function readLocalList(key) {
       try {
-        const raw = localStorage.getItem(MURAL_STORAGE_KEY);
+        const raw = localStorage.getItem(key);
         if (!raw) return [];
         const parsed = JSON.parse(raw);
         return Array.isArray(parsed) ? parsed : [];
@@ -3859,26 +5245,120 @@
       }
     }
 
-    function saveMuralMessages(list) {
+    function writeLocalList(key, list) {
       try {
-        localStorage.setItem(MURAL_STORAGE_KEY, JSON.stringify(list));
+        localStorage.setItem(key, JSON.stringify(list));
       } catch (e) {
-        // Ignora caso armazenamento local esteja indisponível
+        // Ignora se localStorage estiver bloqueado
       }
     }
 
+    function updateSyncIndicator(text, isOnline) {
+      const textEl = document.getElementById("muralSyncText");
+      const dotEl = document.getElementById("muralSyncDot");
+      if (textEl) textEl.textContent = text;
+      if (dotEl) dotEl.classList.toggle("online", Boolean(isOnline));
+    }
+
+    async function loadAllFromSheets() {
+      // Exibe imediatamente cache local enquanto sincroniza com a planilha
+      remoteStore.mural = readLocalList(MURAL_STORAGE_KEY);
+      remoteStore.presenca = readLocalList(PRESENCE_STORAGE_KEY);
+      renderMural();
+      renderPresence();
+
+      if (!remoteStore.configured) {
+        updateSyncIndicator("Modo local (aguardando URL do Google Sheets)", false);
+        return;
+      }
+
+      remoteStore.loading = true;
+      updateSyncIndicator("Sincronizando com o acervo histórico...", false);
+
+      try {
+        const resp = await fetch(`${SHEETS_API_URL}?action=all&t=${Date.now()}`, {
+          method: "GET",
+          redirect: "follow"
+        });
+        if (!resp.ok) throw new Error("HTTP " + resp.status);
+        const data = await resp.json();
+
+        if (Array.isArray(data.mural)) {
+          remoteStore.mural = data.mural;
+          writeLocalList(MURAL_STORAGE_KEY, data.mural);
+        }
+        if (Array.isArray(data.presenca)) {
+          remoteStore.presenca = data.presenca;
+          writeLocalList(PRESENCE_STORAGE_KEY, data.presenca);
+        }
+
+        remoteStore.connected = true;
+        updateSyncIndicator("Sincronizado com o acervo histórico online", true);
+      } catch (err) {
+        remoteStore.connected = false;
+        updateSyncIndicator("Exibindo cópia local (reconectará automaticamente)", false);
+      } finally {
+        remoteStore.loading = false;
+        renderMural();
+        renderPresence();
+      }
+    }
+
+    async function postToSheets(payload) {
+      if (!remoteStore.configured) return { ok: false, unconfigured: true };
+      try {
+        // text/plain evita preflight CORS OPTIONS no Google Apps Script
+        const resp = await fetch(SHEETS_API_URL, {
+          method: "POST",
+          redirect: "follow",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        if (!resp.ok) return { ok: false };
+        const json = await resp.json().catch(() => ({ ok: true }));
+        return { ok: json.ok !== false, data: json };
+      } catch (err) {
+        return { ok: false };
+      }
+    }
+
+    async function fallbackNotifyMuralEmail({ author, subject, message, dateStr }) {
+      try {
+        const resp = await fetch(MURAL_FALLBACK_EMAIL_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify({
+            _subject: `[Mural · Site Artêmio Zanon] ${subject || "Novo recado de " + author}`,
+            _template: "table",
+            _captcha: "false",
+            Remetente: author,
+            Titulo: subject || "(Sem título)",
+            Mensagem: message,
+            Data_Hora: dateStr,
+            Pagina: window.location.href
+          })
+        });
+        return resp.ok;
+      } catch (err) {
+        return false;
+      }
+    }
+
+    /* =========================================================================
+       MURAL DE RECADOS
+       ========================================================================= */
     function renderMural() {
       const listEl = document.getElementById("muralList");
       const badgeEl = document.getElementById("muralCountBadge");
       if (!listEl || !badgeEl) return;
 
-      const messages = loadMuralMessages();
+      const messages = remoteStore.mural;
       badgeEl.textContent = messages.length === 1 ? "1 recado" : `${messages.length} recados`;
 
       if (messages.length === 0) {
         listEl.innerHTML = `
           <div class="mural-empty">
-            Ainda não há recados publicados neste navegador.<br>
+            Ainda não há recados publicados.<br>
             <strong>Seja o primeiro a deixar uma mensagem para Artêmio Zanon!</strong>
           </div>
         `;
@@ -3905,7 +5385,8 @@
       const subjectInput = document.getElementById("muralSubject");
       const msgInput = document.getElementById("muralMessage");
       const charCount = document.getElementById("muralCharCount");
-      const emailBtn = document.getElementById("muralSendEmailBtn");
+      const submitBtn = document.getElementById("muralSubmitBtn");
+      const statusEl = document.getElementById("muralNotifyStatus");
 
       if (!form) return;
 
@@ -3924,7 +5405,7 @@
         charCount.textContent = String(msgInput.value.length);
       });
 
-      form.addEventListener("submit", e => {
+      form.addEventListener("submit", async e => {
         e.preventDefault();
         const message = msgInput.value.trim();
         if (!message) {
@@ -3935,53 +5416,214 @@
           ? "Visitante Anônimo"
           : nameInput.value.trim();
         const subject = subjectInput.value.trim();
+        const dateStr = formatNowBr();
 
-        const now = new Date();
-        const dateStr = now.toLocaleDateString("pt-BR", {
-          day: "2-digit",
-          month: "2-digit",
-          year: "numeric"
-        }) + " · " + now.toLocaleTimeString("pt-BR", {
-          hour: "2-digit",
-          minute: "2-digit"
-        });
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = "Publicando recado...";
+        }
 
-        const messages = loadMuralMessages();
-        messages.unshift({ author, subject, message, date: dateStr });
-        saveMuralMessages(messages);
+        const entry = { author, subject, message, date: dateStr };
+        remoteStore.mural.unshift(entry);
+        writeLocalList(MURAL_STORAGE_KEY, remoteStore.mural);
         renderMural();
+
+        let savedOnline = false;
+        let emailSent = false;
+
+        if (remoteStore.configured) {
+          const res = await postToSheets({
+            action: "add_mural",
+            author,
+            subject,
+            message
+          });
+          savedOnline = res.ok;
+          emailSent = res.ok;
+          if (res.ok) {
+            updateSyncIndicator("Sincronizado com o acervo histórico online", true);
+          }
+        } else {
+          emailSent = await fallbackNotifyMuralEmail({ author, subject, message, dateStr });
+        }
+
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Publicar no Mural";
+        }
 
         form.reset();
         nameInput.disabled = false;
         nameWrap.style.opacity = "1";
         charCount.textContent = "0";
-        showToast("Recado publicado no mural!");
+
+        if (savedOnline) {
+          showToast("Recado gravado no histórico e notificado por e-mail!");
+          if (statusEl) statusEl.textContent = "✓ Recado publicado permanentemente no mural e enviado por e-mail.";
+        } else if (emailSent) {
+          showToast("Recado publicado e notificado por e-mail!");
+          if (statusEl) statusEl.textContent = "✓ Recado publicado e notificação enviada por e-mail.";
+        } else {
+          showToast("Recado salvo no mural!");
+        }
+      });
+    }
+
+    /* =========================================================================
+       LIVRO DE PRESENÇA (NOME COMPLETO + CIDADE / UF)
+       ========================================================================= */
+    function renderPresence() {
+      const list = remoteStore.presenca;
+      const total = list.length;
+
+      const citiesMap = new Map();
+      list.forEach(item => {
+        const label = [item.city, item.state].filter(Boolean).join("/");
+        if (label) citiesMap.set(label, (citiesMap.get(label) || 0) + 1);
+      });
+      const uniqueCities = citiesMap.size;
+
+      const stripTotal = document.getElementById("stripPresenceTotal");
+      const stripCities = document.getElementById("stripCitiesTotal");
+      const floatCount = document.getElementById("floatingPresenceCount");
+      const modalBadge = document.getElementById("presenceModalBadge");
+      const cloudEl = document.getElementById("presenceCitiesCloud");
+      const listEl = document.getElementById("presenceList");
+
+      if (stripTotal) stripTotal.textContent = String(total);
+      if (stripCities) stripCities.textContent = String(uniqueCities);
+      if (floatCount) floatCount.textContent = String(total);
+      if (modalBadge) modalBadge.textContent = total === 1 ? "1 assinatura" : `${total} assinaturas`;
+
+      if (cloudEl) {
+        const topCities = [...citiesMap.entries()]
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 8);
+        cloudEl.innerHTML = topCities.map(([city, count]) =>
+          `<span class="city-chip">📍 ${escapeHtml(city)}${count > 1 ? ` (${count})` : ""}</span>`
+        ).join("");
+      }
+
+      if (!listEl) return;
+      if (total === 0) {
+        listEl.innerHTML = `
+          <div class="mural-empty" style="padding: 1.5rem;">
+            Ainda não há assinaturas registradas.<br>
+            <strong>Seja o primeiro a assinar o Livro de Presença!</strong>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = list.map(item => {
+        const loc = [item.city, item.state].filter(Boolean).join(" — ");
+        return `
+          <div class="presence-row-item">
+            <div>
+              <span class="presence-row-name">${escapeHtml(item.name)}</span>
+              <span class="presence-row-city">📍 ${escapeHtml(loc)}</span>
+            </div>
+            <span class="presence-row-date">${escapeHtml(item.date)}</span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.openPresenceModal = function() {
+      document.getElementById("navLinks").classList.remove("open");
+      const banner = document.getElementById("presenceSignedBanner");
+      if (banner) {
+        const alreadySigned = Boolean(localStorage.getItem(PRESENCE_SIGNED_FLAG));
+        banner.classList.toggle("show", alreadySigned);
+      }
+      renderPresence();
+      document.getElementById("presenceModal").classList.add("open");
+    };
+
+    window.closePresenceModal = function() {
+      document.getElementById("presenceModal").classList.remove("open");
+    };
+
+    function setupPresence() {
+      const modal = document.getElementById("presenceModal");
+      const closeBtn = document.getElementById("closePresenceModal");
+      const navBtn = document.getElementById("navPresenceBtn");
+      const form = document.getElementById("presenceForm");
+      const nameInput = document.getElementById("presenceName");
+      const cityInput = document.getElementById("presenceCity");
+      const stateSelect = document.getElementById("presenceState");
+      const submitBtn = document.getElementById("presenceSubmitBtn");
+      const banner = document.getElementById("presenceSignedBanner");
+
+      if (navBtn) navBtn.addEventListener("click", openPresenceModal);
+      if (closeBtn) closeBtn.addEventListener("click", closePresenceModal);
+      if (modal) {
+        modal.addEventListener("click", e => {
+          if (e.target === modal) closePresenceModal();
+        });
+      }
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape" && modal && modal.classList.contains("open")) {
+          closePresenceModal();
+        }
       });
 
-      if (emailBtn) {
-        emailBtn.addEventListener("click", () => {
-          const message = msgInput.value.trim();
-          if (!message) {
-            showToast("Escreva sua mensagem antes de enviar por e-mail.");
+      if (form) {
+        form.addEventListener("submit", async e => {
+          e.preventDefault();
+          const name = nameInput.value.trim();
+          const city = cityInput.value.trim();
+          const uf = stateSelect.value.trim();
+
+          if (!name || !city || !uf) {
+            showToast("Preencha seu nome completo, cidade e UF.");
             return;
           }
-          const author = anonCheck.checked || !nameInput.value.trim()
-            ? "Visitante Anônimo"
-            : nameInput.value.trim();
-          const subjectText = subjectInput.value.trim() || "Recado pelo site Artêmio Zanon";
-          const mailSubject = encodeURIComponent(`[Mural do Site] ${subjectText}`);
-          const mailBody = encodeURIComponent(
-            `Remetente: ${author}
-Assunto: ${subjectText}
 
-Mensagem:
-${message}`
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Registrando presença...";
+          }
+
+          const dateStr = formatNowBr();
+          const entry = { name, city, state: uf, date: dateStr };
+
+          remoteStore.presenca.unshift(entry);
+          writeLocalList(PRESENCE_STORAGE_KEY, remoteStore.presenca);
+          renderPresence();
+
+          let savedOnline = false;
+          if (remoteStore.configured) {
+            const res = await postToSheets({
+              action: "add_presenca",
+              name,
+              city,
+              state: uf
+            });
+            savedOnline = res.ok;
+          }
+
+          try {
+            localStorage.setItem(PRESENCE_SIGNED_FLAG, dateStr);
+          } catch (err) {}
+
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = "✍️ Registrar Presença";
+          }
+
+          form.reset();
+          if (banner) banner.classList.add("show");
+          showToast(
+            savedOnline
+              ? "Presença registrada no Livro Histórico! Obrigado pela visita."
+              : "Presença registrada! Obrigado pela visita."
           );
-          window.location.href = `mailto:artemiozanon82@gmail.com?subject=${mailSubject}&body=${mailBody}`;
         });
       }
 
-      renderMural();
+      // Carrega o histórico completo (Presença + Mural) ao abrir o site
+      loadAllFromSheets();
     }
   </script>
 </body>
