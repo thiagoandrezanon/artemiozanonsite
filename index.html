@@ -6,6 +6,15 @@
   <title>Artêmio Zanon — Vida, Obra e Biblioteca Literária</title>
   <meta name="description" content="Acervo digital oficial dedicado à biografia, bibliografia completa, poesias, peças dramáticas, contos, ensaios, hinos, fotos e vídeos do escritor catarinense Artêmio Zanon." />
 
+  <!-- Google tag (gtag.js) · Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-V0M7C8QKBK"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-V0M7C8QKBK');
+  </script>
+
   <!-- Tipografia Editorial -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -3540,8 +3549,8 @@
           <span>(41) 99124-0221</span>
         </div>
         <div style="display: flex; gap: 0.45rem;">
-          <a class="btn btn-wa btn-sm" href="https://wa.me/5541991240221?text=Ol%C3%A1%2C%20vim%20pelo%20site%20de%20Art%C3%AAmio%20Zanon." target="_blank" rel="noopener noreferrer">Abrir WhatsApp</a>
-          <a class="btn btn-outline btn-sm" href="tel:+5541991240221">Ligar</a>
+          <a class="btn btn-wa btn-sm" href="https://wa.me/5541991240221?text=Ol%C3%A1%2C%20vim%20pelo%20site%20de%20Art%C3%AAmio%20Zanon." target="_blank" rel="noopener noreferrer" onclick="trackEvent('clique_contato', { canal: 'whatsapp' })">Abrir WhatsApp</a>
+          <a class="btn btn-outline btn-sm" href="tel:+5541991240221" onclick="trackEvent('clique_contato', { canal: 'telefone' })">Ligar</a>
         </div>
       </div>
 
@@ -3551,7 +3560,7 @@
           <span>artemiozanon82@gmail.com</span>
         </div>
         <div style="display: flex; gap: 0.45rem;">
-          <a class="btn btn-wine btn-sm" href="mailto:artemiozanon82@gmail.com">Enviar E-mail</a>
+          <a class="btn btn-wine btn-sm" href="mailto:artemiozanon82@gmail.com" onclick="trackEvent('clique_contato', { canal: 'email' })">Enviar E-mail</a>
           <button type="button" class="btn btn-outline btn-sm" id="copyEmailBtn">Copiar</button>
         </div>
       </div>
@@ -5069,6 +5078,14 @@
       setupPresence();
     });
 
+    function trackEvent(eventName, params = {}) {
+      try {
+        if (typeof window.gtag === "function") {
+          window.gtag("event", eventName, params);
+        }
+      } catch (e) {}
+    }
+
     function showToast(msg) {
       const el = document.getElementById("toast");
       el.textContent = msg;
@@ -5197,6 +5214,7 @@
           document.querySelectorAll("[data-midiatab]").forEach(b => b.classList.toggle("active", b.dataset.midiatab === target));
           document.getElementById("pane-fotos").classList.toggle("active", target === "fotos");
           document.getElementById("pane-videos").classList.toggle("active", target === "videos");
+          trackEvent("alternar_aba_midia", { aba: target });
         });
       });
     }
@@ -5205,6 +5223,7 @@
       document.querySelectorAll("[data-obrastab]").forEach(b => b.classList.toggle("active", b.dataset.obrastab === tab));
       document.getElementById("pane-digital").classList.toggle("active", tab === "digital");
       document.getElementById("pane-biblioteca").classList.toggle("active", tab === "biblioteca");
+      trackEvent("alternar_aba_obras", { aba: tab });
     };
 
     window.filterByDecadeAndScroll = function(decade) {
@@ -5576,7 +5595,11 @@
           <button type="button" class="poem-tab ${i === idx ? 'active' : ''}" data-pidx="${i}">${item.tab}</button>
         `).join("");
         tabsEl.querySelectorAll(".poem-tab").forEach(btn => {
-          btn.addEventListener("click", () => renderPoem(Number(btn.dataset.pidx)));
+          btn.addEventListener("click", () => {
+            const nextIdx = Number(btn.dataset.pidx);
+            renderPoem(nextIdx);
+            trackEvent("ler_poema", { poema: READING_POEMS[nextIdx].title });
+          });
         });
       }
 
@@ -5593,6 +5616,7 @@
       document.getElementById("copyPoemBtn").addEventListener("click", function() {
         const p = READING_POEMS[activePoemIdx];
         copyWithButtonFeedback(this, `${p.title.toUpperCase()} — Artêmio Zanon\n\n` + body.innerText.trim(), "Poema copiado!");
+        trackEvent("copiar_poema", { poema: p.title });
       });
     }
 
@@ -5674,6 +5698,8 @@
     }
 
     window.embedVideo = function(idx, ytId) {
+      const v = VIDEOS[idx];
+      trackEvent("reproduzir_video", { video_titulo: v ? v.title : ytId, video_id: ytId });
       document.getElementById("video-media-" + idx).innerHTML = `<iframe src="https://www.youtube.com/embed/${ytId}?autoplay=1" title="Vídeo de Artêmio Zanon" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
     };
 
@@ -5759,8 +5785,10 @@
       }
 
       currentAbnt = `ZANON, Artêmio. ${work.title}. ${work.publisher}, ${work.year}.`;
+      window._currentWorkTitle = work.title;
       document.getElementById("modalAbnt").textContent = currentAbnt;
       document.getElementById("workModal").classList.add("open");
+      trackEvent("ver_ficha_obra", { titulo: work.title, genero: work.genre, ano: work.year });
     };
 
     window.openCoverPhoto = function(bookId, coverIndex = 0) {
@@ -5791,6 +5819,7 @@
 
       loadCroppedCoverInto(img, stage, coverItem);
       document.getElementById("coverPhotoModal").classList.add("open");
+      trackEvent("ver_capa", { titulo: book.title, capa: coverItem.label });
     };
 
     window.closeCoverPhotoModal = () => document.getElementById("coverPhotoModal").classList.remove("open");
@@ -5822,6 +5851,7 @@
 
       document.getElementById("presentationModal").classList.add("open");
       document.body.style.overflow = "hidden";
+      trackEvent("abrir_livro", { titulo: book.title, volume: chosen.label, genero: book.genre, ano: book.year });
     };
 
     window.closeBookPresentation = function() {
@@ -5878,6 +5908,7 @@
 
       document.getElementById("copyAbntBtn").addEventListener("click", function() {
         copyWithButtonFeedback(this, currentAbnt, "Referência ABNT copiada!");
+        trackEvent("copiar_abnt", { titulo: window._currentWorkTitle || "" });
       });
 
       document.addEventListener("keydown", e => {
@@ -5893,11 +5924,13 @@
       document.getElementById("openContactModalBtn").addEventListener("click", () => {
         document.getElementById("navLinks").classList.remove("open");
         modal.classList.add("open");
+        trackEvent("abrir_contatos");
       });
       document.getElementById("closeContactModal").addEventListener("click", () => modal.classList.remove("open"));
       modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("open"); });
       document.getElementById("copyEmailBtn").addEventListener("click", function() {
         copyWithButtonFeedback(this, "artemiozanon82@gmail.com", "E-mail copiado!");
+        trackEvent("clique_contato", { canal: "copiar_email" });
       });
     }
 
@@ -6087,6 +6120,7 @@
         form.reset();
         nameInput.disabled = false;
         charCount.textContent = "0";
+        trackEvent("publicar_mural", { anonimo: author === "Visitante Anônimo" });
         showToast(res.ok ? "Recado gravado no histórico!" : "Recado salvo no mural!");
       });
     }
@@ -6132,6 +6166,7 @@
       document.getElementById("presenceSignedBanner").classList.toggle("show", Boolean(localStorage.getItem(PRESENCE_SIGNED_FLAG)));
       renderPresence();
       document.getElementById("presenceModal").classList.add("open");
+      trackEvent("abrir_presenca");
     };
 
     window.closePresenceModal = () => document.getElementById("presenceModal").classList.remove("open");
@@ -6168,6 +6203,7 @@
         submitBtn.innerHTML = origHtml;
         form.reset();
         document.getElementById("presenceSignedBanner").classList.add("show");
+        trackEvent("assinar_presenca", { cidade: city, uf: uf });
         showToast("Presença registrada no Livro Histórico!");
       });
 
@@ -6191,6 +6227,7 @@
       if (trigger) trigger.setAttribute("aria-expanded", String(open));
       const lbl = card.querySelector(".acc-label");
       if (lbl && ACCORDION_LABELS[id]) lbl.textContent = open ? ACCORDION_LABELS[id].open : ACCORDION_LABELS[id].closed;
+      if (open) trackEvent("expandir_secao", { secao: id === "cvAccordion" ? "curriculo" : "premios" });
     };
 
     window.openAccordion = function(id) {
